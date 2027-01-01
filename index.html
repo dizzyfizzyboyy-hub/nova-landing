@@ -333,9 +333,67 @@
     font-size:12px;color:var(--muted);
   }
 
+/* ---------- Hamburger ---------- */
+  .hamburger{
+    display:none;
+    width:40px;height:40px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    align-items:center;justify-content:center;
+    flex-direction:column;gap:5px;
+    transition:background-color .15s ease;
+  }
+  .hamburger:hover{background:var(--accent-soft)}
+  .hamburger span{
+    width:16px;height:1.5px;background:var(--ink);
+    transition:transform .25s ease,opacity .2s ease;
+  }
+  .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+  /* ---------- Mobile menu ---------- */
+  .mobile-menu{
+    position:fixed;inset:0;z-index:35;
+    background:rgba(10,10,11,.97);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    display:flex;flex-direction:column;justify-content:center;
+    padding:6rem 2rem 3rem;
+    opacity:0;visibility:hidden;
+    transition:opacity .25s ease,visibility .25s ease;
+  }
+  .mobile-menu.open{opacity:1;visibility:visible}
+  .mobile-menu nav{display:flex;flex-direction:column;gap:.25rem}
+  .mobile-menu a{
+    font-family:var(--serif);
+    font-size:clamp(2rem,9vw,2.75rem);
+    color:var(--ink);
+    padding:.6rem 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .mobile-menu a:first-child{border-top:1px solid var(--line-soft)}
+  .mobile-menu a:hover{color:var(--ink-2)}
+
+  /* ---------- Tabs ---------- */
+  body.is-locked{overflow:hidden}
+  .tabs{display:flex;gap:.5rem;border-bottom:1px solid var(--line);margin-bottom:2rem;overflow-x:auto}
+  .tab{
+    padding:.75rem 0 1rem;
+    font-size:13.5px;color:var(--muted);
+    border-bottom:1px solid transparent;
+    white-space:nowrap;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .tab:hover{color:var(--ink-2)}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+  .tab-panel{display:none;animation:fade .22s ease}
+  .tab-panel.is-active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   /* ---------- Responsive ---------- */
   @media (max-width:900px){
     .nav-links{display:none}
+    .hamburger{display:inline-flex}
     .hero-grid{grid-template-columns:1fr}
     .hero-copy h1{max-width:18ch}
     .steps-grid{grid-template-columns:1fr}
@@ -376,11 +434,25 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
+      <button class="hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
       <a class="nav-login" href="#">Masuk</a>
       <a class="btn btn-solid btn-sm" href="#mulai">Mulai gratis</a>
     </div>
   </div>
 </header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Menu mobile">
+    <a href="#cara" data-close>Alur</a>
+    <a href="#isi" data-close>Isi</a>
+    <a href="#harga" data-close>Harga</a>
+    <a href="#faq" data-close>FAQ</a>
+    <a href="#" data-close>Masuk</a>
+  </nav>
+</div>
 
 <main id="top">
 
@@ -517,7 +589,13 @@
         <p>Cocok untuk yang sudah punya banyak klien dan ingin melihat status tanpa membuka banyak tab.</p>
       </div>
 
-      <div class="product-grid">
+      <div class="tabs" role="tablist" aria-label="Tampilan akun">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-work" id="tab-work">Pekerjaan</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-invoice" id="tab-invoice">Invoice</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-cash" id="tab-cash">Arus kas</button>
+      </div>
+
+      <div class="tab-panel is-active" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
         <div class="panel">
           <div class="panel-head">
             <strong>Pekerjaan terbaru</strong>
@@ -550,7 +628,9 @@
             </div>
           </div>
         </div>
+      </div>
 
+      <div class="tab-panel" id="panel-invoice" role="tabpanel" aria-labelledby="tab-invoice">
         <div class="panel">
           <div class="panel-head">
             <strong>Invoice #INV-0142</strong>
@@ -564,6 +644,41 @@
             <div class="line"><span>Desain brand kit — 1x</span><span class="amt">Rp 1.750.000</span></div>
             <div class="line"><span>Revisi — 2x</span><span class="amt">Rp 1.000.000</span></div>
             <div class="total"><span>Total</span><span>Rp 2.750.000</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-cash" role="tabpanel" aria-labelledby="tab-cash">
+        <div class="panel">
+          <div class="panel-head">
+            <strong>Arus kas — Desember 2026</strong>
+            <span>Bulan ini</span>
+          </div>
+          <div class="panel-body">
+            <div class="lrow">
+              <div>
+                <div class="who">Pemasukan dari klien</div>
+                <div class="when">3 transaksi</div>
+              </div>
+              <span class="amt">Rp 8.450.000</span>
+              <span class="tag">Masuk</span>
+            </div>
+            <div class="lrow">
+              <div>
+                <div class="who">Biaya operasional</div>
+                <div class="when">2 transaksi</div>
+              </div>
+              <span class="amt">Rp 1.250.000</span>
+              <span class="tag is-wait">Keluar</span>
+            </div>
+            <div class="lrow">
+              <div>
+                <div class="who">Saldo bersih</div>
+                <div class="when">Akhir bulan</div>
+              </div>
+              <span class="amt">Rp 7.200.000</span>
+              <span class="tag">Net</span>
+            </div>
           </div>
         </div>
       </div>
@@ -695,10 +810,69 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // FAQ: buka satu per satu
   const faqs = document.querySelectorAll('.faq details');
   faqs.forEach((d) => {
     d.addEventListener('toggle', () => {
       if (d.open) faqs.forEach((o) => { if (o !== d) o.open = false; });
+    });
+  });
+
+  // Hamburger + menu mobile
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function setMenu(open){
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    mobileMenu.classList.toggle('open', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    document.body.classList.toggle('is-locked', open);
+  }
+  function closeMenu(){ setMenu(false); }
+
+  hamburger.addEventListener('click', () => {
+    setMenu(!mobileMenu.classList.contains('open'));
+  });
+
+  mobileMenu.querySelectorAll('[data-close]').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMenu();
+  });
+
+  // Tabs (accordion-style: satu panel aktif)
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panels = Array.from(document.querySelectorAll('.tab-panel'));
+
+  function activateTab(tab){
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    tabs.forEach((t) => {
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('is-active', t === tab);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      const index = tabs.indexOf(tab);
+      let next = null;
+      if (e.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        tabs[next].focus();
+        activateTab(tabs[next]);
+      }
     });
   });
 </script>
