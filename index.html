@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova — Build Something Beautiful</title>
+<meta name="description" content="Nova is the modern platform to build, ship, and scale your ideas. Fast, elegant, and made for creators.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d13; --bg2:#12151e; --card:#171a24; --card2:#1e2230;
+  --border:rgba(255,255,255,.08); --text:#e6e8ee; --muted:#9aa0b3;
+  --accent:#7c5cff; --accent2:#ff5ca8; --accent3:#36e0a1;
+  --glow:rgba(124,92,255,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.gradient-text{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bg-grid{background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none}
+.orb-1{width:500px;height:500px;background:var(--accent);top:-150px;right:-100px}
+.orb-2{width:400px;height:400px;background:var(--accent2);bottom:-100px;left:-100px}
+.orb-3{width:300px;height:300px;background:var(--accent3);top:40%;left:50%}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:1.25rem;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.4);box-shadow:0 20px 60px -20px var(--glow)}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:600;padding:.85rem 1.75rem;border-radius:.85rem;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px -10px var(--glow)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);padding:.85rem 1.75rem;border-radius:.85rem;transition:background .2s,border-color .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-ghost:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2)}
+.nav-link{color:var(--muted);transition:color .2s;font-size:.95rem}
+.nav-link:hover{color:var(--text)}
+.pill{background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.3);color:#b9aaff;padding:.35rem .85rem;border-radius:999px;font-size:.8rem;font-weight:500}
+.feature-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(255,92,168,.2));border:1px solid rgba(124,92,255,.3)}
+.stat-num{font-family:'Space Grotesk';font-size:3rem;font-weight:700;background:linear-gradient(135deg,#fff,var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 40px 10px var(--glow)}}
+.pulse{animation:pulse-glow 3s ease-in-out infinite}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee{animation:marquee 30s linear infinite}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.float,.pulse,.marquee,.reveal{animation:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="fixed top-0 inset-x-0 z-50 backdrop-blur-md" style="background:rgba(11,13,19,.7);border-bottom:1px solid var(--border)">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">
+        <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+      </div>
+      <span class="text-lg font-bold">Nova</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#features" class="nav-link">Fitur</a>
+      <a href="#showcase" class="nav-link">Showcase</a>
+      <a href="#pricing" class="nav-link">Harga</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="nav-link hidden sm:block">Masuk</a>
+      <a href="#cta" class="btn-primary text-sm py-2 px-4">Mulai Gratis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="relative min-h-screen flex items-center pt-16 overflow-hidden bg-grid">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="pill mb-6 inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> v2.0 kini tersedia</div>
+      <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
+        Bangun sesuatu yang <span class="gradient-text">indah</span>, dengan kecepatan cahaya.
+      </h1>
+      <p class="text-lg md:text-xl text-[var(--muted)] mb-8 max-w-xl leading-relaxed">
+        Nova adalah platform modern untuk para kreator. Desain, prototipe, dan rilis produk digital dalam hitungan menit — bukan minggu.
+      </p>
+      <div class="flex flex-wrap gap-4 mb-8">
+        <a href="#cta" class="btn-primary">Mulai Gratis <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <a href="#showcase" class="btn-ghost">Lihat Demo <i data-lucide="play" class="w-4 h-4"></i></a>
+      </div>
+      <div class="flex items-center gap-4 text-sm text-[var(--muted)]">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full border-2 border-[var(--bg)]" style="background:linear-gradient(135deg,#7c5cff,#ff5ca8)"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-[var(--bg)]" style="background:linear-gradient(135deg,#36e0a1,#7c5cff)"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-[var(--bg)]" style="background:linear-gradient(135deg,#ff5ca8,#36e0a1)"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-[var(--bg)] bg-[var(--card)] flex items-center justify-center text-xs font-bold">+2k</div>
+        </div>
+        <span>Dipercaya 2.000+ kreator di seluruh dunia</span>
+      </div>
+    </div>
+    <div class="relative float">
+      <div class="card p-2 shadow-2xl" style="box-shadow:0 40px 120px -30px var(--glow)">
+        <div class="rounded-xl overflow-hidden" style="background:var(--bg2);aspect-ratio:16/10">
+          <div class="h-8 flex items-center gap-1.5 px-3" style="background:var(--card);border-bottom:1px solid var(--border)">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="ml-3 text-xs text-[var(--muted)]">nova.app/dashboard</span>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="h-3 w-1/3 rounded" style="background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="card p-3"><div class="text-xs text-[var(--muted)]">Revenue</div><div class="text-lg font-bold gradient-text">$48.2k</div></div>
+              <div class="card p-3"><div class="text-xs text-[var(--muted)]">Users</div><div class="text-lg font-bold">12.4k</div></div>
+              <div class="card p-3"><div class="text-xs text-[var(--muted)]">Growth</div><div class="text-lg font-bold text-emerald-400">+34%</div></div>
+            </div>
+            <div class="h-24 rounded-lg flex items-end gap-1 px-2 pb-2" style="background:var(--card)">
+              <div class="flex-1 rounded-t" style="height:40%;background:var(--accent)"></div>
+              <div class="flex-1 rounded-t" style="height:65%;background:var(--accent)"></div>
+              <div class="flex-1 rounded-t" style="height:50%;background:var(--accent)"></div>
+              <div class="flex-1 rounded-t" style="height:80%;background:var(--accent2)"></div>
+              <div class="flex-1 rounded-t" style="height:95%;background:var(--accent2)"></div>
+              <div class="flex-1 rounded-t" style="height:70%;background:var(--accent)"></div>
+              <div class="flex-1 rounded-t" style="height:88%;background:var(--accent2)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Logos marquee -->
+<section class="py-12 border-y" style="border-color:var(--border);background:var(--bg2)">
+  <div class="max-w-7xl mx-auto px-6 mb-6 text-center text-sm text-[var(--muted)]">Dipercaya oleh tim di perusahaan terkemuka</div>
+  <div class="overflow-hidden">
+    <div class="marquee flex gap-16 items-center whitespace-nowrap">
+      <span class="text-xl font-bold opacity-40">ACME</span>
+      <span class="text-xl font-bold opacity-40">Globex</span>
+      <span class="text-xl font-bold opacity-40">Initech</span>
+      <span class="text-xl font-bold opacity-40">Umbrella</span>
+      <span class="text-xl font-bold opacity-40">Stark</span>
+      <span class="text-xl font-bold opacity-40">Wayne</span>
+      <span class="text-xl font-bold opacity-40">Soylent</span>
+      <span class="text-xl font-bold opacity-40">Hooli</span>
+      <span class="text-xl font-bold opacity-40">ACME</span>
+      <span class="text-xl font-bold opacity-40">Globex</span>
+      <span class="text-xl font-bold opacity-40">Initech</span>
+      <span class="text-xl font-bold opacity-40">Umbrella</span>
+      <span class="text-xl font-bold opacity-40">Stark</span>
+      <span class="text-xl font-bold opacity-40">Wayne</span>
+      <span class="text-xl font-bold opacity-40">Soylent</span>
+      <span class="text-xl font-bold opacity-40">Hooli</span>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="py-24 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <div class="pill mb-4 inline-block">Fitur</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Semua yang Anda butuhkan,<br><span class="gradient-text">dalam satu tempat.</span></h2>
+      <p class="text-[var(--muted)] text-lg max-w-2xl mx-auto">Dirancang untuk kecepatan, keindahan, dan skalabilitas. Setiap detail diperhatikan.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card p-7 reveal">
+        <div class="feature-icon mb-5"><i data-lucide="zap" class="w-6 h-6 text-[var(--accent)]"></i></div>
+        <h3 class="text-xl font-bold mb-2">Kecepatan Kilat</h3>
+        <p class="text-[var(--muted)] leading-relaxed">Latensi sub-milidetik. Infrastruktur edge global memastikan pengalaman instan di mana pun pengguna berada.</p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="feature-icon mb-5"><i data-lucide="shield-check" class="w-6 h-6 text-[var(--accent3)]"></i></div>
+        <h3 class="text-xl font-bold mb-2">Keamanan Enterprise</h3>
+        <p class="text-[var(--muted)] leading-relaxed">Enkripsi end-to-end, SSO, audit log, dan kepatuhan SOC 2 Type II. Data Anda aman.</p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="feature-icon mb-5"><i data-lucide="palette" class="w-6 h-6 text-[var(--accent2)]"></i></div>
+        <h3 class="text-xl font-bold mb-2">Desain Premium</h3>
+        <p class="text-[var(--muted)] leading-relaxed">Komponen siap pakai dengan estetika modern. Kustomisasi penuh tanpa batas.</p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="feature-icon mb-5"><i data-lucide="bar-chart-3" class="w-6 h-6 text-[var(--accent)]"></i></div>
+        <h3 class="text-xl font-bold mb-2">Analitik Real-time</h3>
+        <p class="text-[var(--muted)] leading-relaxed">Dashboard yang cantik dengan metrik yang penting. Keputusan berbasis data, bukan tebakan.</p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="feature-icon mb-5"><i data-lucide="users" class="w-6 h-6 text-[var(--accent3)]"></i></div>
+        <h3 class="text-xl font-bold mb-2">Kolaborasi Tim</h3>
+        <p class="text-[var(--muted)] leading-relaxed">Bekerja bersama secara real-time. Komentar, versi, dan review dalam satu alur.</p>
+      </div>
+      <div class="card p-7 reveal">
+        <div class="feature-icon mb-5"><i data-lucide="plug" class="w-6 h-6 text-[var(--accent2)]"></i></div>
+        <h3 class="text-xl font-bold mb-2">Integrasi Luas</h3>
+        <p class="text-[var(--muted)] leading-relaxed">Hubungkan dengan 200+ tools favorit. API yang bersih dan webhook yang andal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-20 border-y" style="border-color:var(--border);background:var(--bg2)">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><div class="stat-num">99.9%</div><div class="text-[var(--muted)] mt-2">Uptime</div></div>
+    <div class="reveal"><div class="stat-num">2.4k</div><div class="text-[var(--muted)] mt-2">Kreator Aktif</div></div>
+    <div class="reveal"><div class="stat-num">120ms</div><div class="text-[var(--muted)] mt-2">Latensi Rata-rata</div></div>
+    <div class="reveal"><div class="stat-num">48</div><div class="text-[var(--muted)] mt-2">Negara</div></div>
+  </div>
+</section>
+
+<!-- Showcase -->
+<section id="showcase" class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <div class="pill mb-4 inline-block">Showcase</div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">Antarmuka yang <span class="gradient-text">membuat Anda tersenyum.</span></h2>
+        <p class="text-[var(--muted)] text-lg mb-6 leading-relaxed">Setiap piksel dirancang dengan tujuan. Mode gelap, mode terang, animasi halus, dan detail yang membuat pengalaman terasa premium.</p>
+        <ul class="space-y-3">
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[var(--accent3)]"></i> Responsif di semua perangkat</li>
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[var(--accent3)]"></i> Aksesibilitas WCAG 2.1 AA</li>
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[var(--accent3)]"></i> Performa Lighthouse 100/100</li>
+          <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-[var(--accent3)]"></i> Tema gelap & terang otomatis</li>
+        </ul>
+      </div>
+      <div class="card p-3 pulse reveal">
+        <div class="rounded-xl overflow-hidden" style="background:var(--bg2);aspect-ratio:4/3">
+          <div class="h-full flex items-center justify-center relative">
+            <div class="absolute inset-0 bg-grid opacity-30"></div>
+            <div class="relative text-center">
+              <div class="w-24 h-24 mx-auto rounded-3xl flex items-center justify-center mb-4 pulse" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">
+                <i data-lucide="sparkles" class="w-12 h-12 text-white"></i>
+              </div>
+              <div class="text-2xl font-bold">Nova Dashboard</div>
+              <div class="text-[var(--muted)] text-sm mt-1">Preview interaktif</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="py-24" style="background:var(--bg2)">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <div class="pill mb-4 inline-block">Harga</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Harga yang <span class="gradient-text">masuk akal.</span></h2>
+      <p class="text-[var(--muted)] text-lg">Mulai gratis, upgrade kapan saja.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="card p-8 reveal">
+        <h3 class="text-xl font-bold mb-2">Starter</h3>
+        <div class="text-4xl font-bold mb-1">Gratis</div>
+        <p class="text-[var(--muted)] text-sm mb-6">Selamanya</p>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> 1 proyek</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> 1.000 pengunjung/bulan</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> Komunitas support</li>
+        </ul>
+        <a href="#cta" class="btn-ghost w-full justify-center">Mulai</a>
+      </div>
+      <div class="card p-8 reveal" style="border-color:var(--accent);box-shadow:0 0 60px -20px var(--glow)">
+        <div class="pill mb-3 inline-block">Paling Populer</div>
+        <h3 class="text-xl font-bold mb-2">Pro</h3>
+        <div class="text-4xl font-bold mb-1 gradient-text">Rp 149k</div>
+        <p class="text-[var(--muted)] text-sm mb-6">/bulan</p>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> Proyek tak terbatas</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> 100k pengunjung/bulan</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> Analitik lanjutan</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> Prioritas support</li>
+        </ul>
+        <a href="#cta" class="btn-primary w-full justify-center">Mulai Trial</a>
+      </div>
+      <div class="card p-8 reveal">
+        <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+        <div class="text-4xl font-bold mb-1">Custom</div>
+        <p class="text-[var(--muted)] text-sm mb-6">Hubungi kami</p>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> SSO & SAML</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> SLA 99.99%</li>
+          <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-[var(--accent3)]"></i> Dedicated support</li>
+        </ul>
+        <a href="#cta" class="btn-ghost w-full justify-center">Hubungi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+      <div class="pill mb-4 inline-block">FAQ</div>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Pertanyaan <span class="gradient-text">umum.</span></h2>
+    </div>
+    <div class="space-y-3">
+      <details class="card p-5 reveal group">
+        <summary class="font-semibold cursor-pointer flex items-center justify-between">Apakah ada uji coba gratis? <i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <p class="text-[var(--muted)] mt-3 leading-relaxed">Ya, paket Pro bisa dicoba gratis selama 14 hari tanpa kartu kredit.</p>
+      </details>
+      <details class="card p-5 reveal group">
+        <summary class="font-semibold cursor-pointer flex items-center justify-between">Bisa batalkan kapan saja? <i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <p class="text-[var(--muted)] mt-3 leading-relaxed">Tentu. Tidak ada kontrak jangka panjang. Batalkan dengan satu klik.</p>
+      </details>
+      <details class="card p-5 reveal group">
+        <summary class="font-semibold cursor-pointer flex items-center justify-between">Apakah data saya aman? <i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <p class="text-[var(--muted)] mt-3 leading-relaxed">Enkripsi end-to-end, backup harian, dan kepatuhan SOC 2 Type II.</p>
+      </details>
+      <details class="card p-5 reveal group">
+        <summary class="font-semibold cursor-pointer flex items-center justify-between">Metode pembayaran apa yang diterima? <i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <p class="text-[var(--muted)] mt-3 leading-relaxed">Kartu kredit, transfer bank, GoPay, OVO, dan DANA.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" class="py-24 relative overflow-hidden">
+  <div class="orb orb-1" style="opacity:.3"></div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+    <h2 class="text-4xl md:text-6xl font-bold mb-6">Siap untuk <span class="gradient-text">mulai?</span></h2>
+    <p class="text-[var(--muted)] text-lg mb-8">Bergabung dengan ribuan kreator yang sudah membangun masa depan bersama Nova.</p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="#" class="btn-primary text-lg">Buat Akun Gratis <i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+      <a href="#" class="btn-ghost text-lg">Jadwalkan Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-16 border-t" style="border-color:var(--border);background:var(--bg2)">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8 mb-12">
+    <div>
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="text-lg font-bold">Nova</span>
+      </div>
+      <p class="text-[var(--muted)] text-sm">Platform modern untuk kreator digital.</p>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4">Produk</h4>
+      <ul class="space-y-2 text-sm text-[var(--muted)]">
+        <li><a href="#" class="hover:text-white">Fitur</a></li>
+        <li><a href="#" class="hover:text-white">Harga</a></li>
+        <li><a href="#" class="hover:text-white">Changelog</a></li>
+        <li><a href="#" class="hover:text-white">Roadmap</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4">Perusahaan</h4>
+      <ul class="space-y-2 text-sm text-[var(--muted)]">
+        <li><a href="#" class="hover:text-white">Tentang</a></li>
+        <li><a href="#" class="hover:text-white">Blog</a></li>
+        <li><a href="#" class="hover:text-white">Karir</a></li>
+        <li><a href="#" class="hover:text-white">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold mb-4">Legal</h4>
+      <ul class="space-y-2 text-sm text-[var(--muted)]">
+        <li><a href="#" class="hover:text-white">Privasi</a></li>
+        <li><a href="#" class="hover:text-white">Syarat</a></li>
+        <li><a href="#" class="hover:text-white">Keamanan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[var(--muted)]" style="border-color:var(--border)">
+    <span>© 2027 Nova. Semua hak dilindungi.</span>
+    <div class="flex gap-4">
+      <a href="#" class="hover:text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+      <a href="#" class="hover:text-white"><i data-lucide="github" class="w-5 h-5"></i></a>
+      <a href="#" class="hover:text-white"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href'); if(id==='#')return;
+      const t=document.querySelector(id); if(!t)return;
+      e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+</script>
+</body>
+</html>
